@@ -5,21 +5,21 @@ import { Users, TrendingUp, Globe, ArrowRight, ShieldCheck } from "lucide-react"
 const topServices = [
   { 
     icon: Users, 
-    title: "1-on-1 Elite Coaching", 
-    desc: "Personalized mentorship designed for established leaders looking to scale their legacy and influence.",
-    tag: "High Proximity" 
+    title: "1-on-1 Business Coaching", 
+    desc: "Work directly with Dr Rehema to organize your business, improve cash flow, and build simple systems that help your business grow consistently.",
+    tag: "Personal Support" 
   },
   { 
     icon: TrendingUp, 
-    title: "Market Expansion", 
-    desc: "Strategic frameworks to identify and capture growth levers within the East African economic landscape.",
-    tag: "Scale"
+    title: "Business Growth & Sales Strategy", 
+    desc: "Practical strategies to help you attract more customers, increase sales, and grow your business in the Tanzanian market.",
+    tag: "Growth"
   },
   { 
     icon: Globe, 
-    title: "Executive Mastermind", 
-    desc: "An exclusive monthly cohort of top entrepreneurs sharing high-level strategy and market breakthroughs.",
-    tag: "Exclusive"
+    title: "Entrepreneur Mastermind Group", 
+    desc: "Join a small group of business owners to share experiences, learn from others, and get guidance on real challenges you face in your business.",
+    tag: "Community"
   },
 ];
 
@@ -30,18 +30,18 @@ export default function ServicesSection() {
         
         {/* Header - Very Tight Spacing */}
         <div className="text-center mb-10 md:mb-14">
-          <p className="font-mono text-[9px] text-gold uppercase tracking-[0.4em] font-bold mb-3">Our Core Pillars</p>
+          <p className="font-mono text-[9px] text-gold uppercase tracking-[0.4em] font-bold mb-3">How I Help You Grow</p>
           <h2 className="font-display text-3xl md:text-5xl font-bold text-white leading-tight">
-            Strategic <span className="text-gold italic">Advantage</span>
+            Simple <span className="text-gold italic">Business Solutions</span>
           </h2>
         </div>
 
         {/* 3-Column Grid */}
-        <div className="grid md:grid-cols-3 gap-px bg-white/10 border border-white/10 rounded-sm overflow-hidden shadow-2xl mb-10">
+        <div className="grid md:grid-cols-3 gap-6">
           {topServices.map(({ icon: Icon, title, desc, tag }) => (
             <div 
               key={title} 
-              className="group relative bg-[#0D1B2A] p-6 md:p-8 transition-all duration-500 hover:bg-white/[0.03]"
+              className="group relative bg-[#0D1B2A] p-6 md:p-8 rounded-sm border border-white/10 transition-all duration-500 hover:bg-white/[0.03]"
             >
               {/* Top Accent Line */}
               <div className="absolute top-0 left-0 w-0 h-[2px] bg-gold transition-all duration-500 group-hover:w-full" />
@@ -68,7 +68,7 @@ export default function ServicesSection() {
                   href="/services" 
                   className="mt-auto inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.2em] text-white/30 group-hover:text-gold transition-all"
                 >
-                  Explore Pillar <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                  Learn More <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -76,16 +76,16 @@ export default function ServicesSection() {
         </div>
 
         {/* Footer CTA - Minimalist */}
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center mt-6">
           <Link 
             href="/services" 
             className="px-8 py-4 border border-gold/30 text-gold text-[10px] font-bold uppercase tracking-[0.3em] rounded-sm hover:bg-gold hover:text-[#0D1B2A] transition-all"
           >
-            View Full Service Menu
+            View All Services
           </Link>
           <div className="flex items-center gap-2 mt-6 opacity-20">
             <ShieldCheck size={12} className="text-white" />
-            <p className="text-[9px] font-mono uppercase tracking-widest">Amani Standard Guarantee</p>
+            <p className="text-[9px] font-mono uppercase tracking-widest">Trusted by Tanzanian Business Owners</p>
           </div>
         </div>
       </div>

@@ -20,7 +20,7 @@ export default async function BlogPage() {
       <Navbar />
       <main className="bg-[#020617]">
         {/* Hero Section */}
-        <section className="relative pt-40 pb-24 border-b border-white/5 overflow-hidden">
+        <section className="relative pt-28 pb-12 border-b border-white/5 overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,151,58,0.05),transparent_70%)]" />
           <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
             <p className="font-mono text-[10px] text-gold uppercase tracking-[0.4em] font-black mb-4">The Growth Desk</p>

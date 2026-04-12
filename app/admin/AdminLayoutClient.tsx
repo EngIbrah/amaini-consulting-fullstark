@@ -87,7 +87,7 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
                         className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium transition-all duration-200 group ${
                           isActive
                             ? "bg-gold/10 text-gold border border-gold/20"
-                            : "text-white/35 hover:text-white/80 hover:bg-white/[0.03] border border-transparent"
+                            : "text-white/80 hover:text-white/80 hover:bg-white/[0.03] border border-transparent"
                         }`}
                       >
                         <Icon

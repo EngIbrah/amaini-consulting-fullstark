@@ -5,10 +5,10 @@ import { CheckCircle, ArrowRight } from "lucide-react";
 
 export default function AboutSection() {
   const credentials = [
-    "MBA, University of Nairobi",
+    "MBA, University of Dar es Salaam",
     "Certified Business Coach (ICF)",
-    "12+ Years Corporate Leadership",
-    "Advisor to 50+ Tanzanian SMEs",
+    "10+ Years Supporting Tanzanian Businesses",
+    "Worked with 50+ SMEs Across Tanzania",
   ];
 
   return (
@@ -17,30 +17,33 @@ export default function AboutSection() {
         <div className="relative">
           <div className="aspect-[3/4] rounded-2xl overflow-hidden">
             <Image
-              src="/images/coach-about.jpg"
-              alt="Dr. Amani Mwangi"
+              src="/images/coach-about.png"
+              alt="Dr Rehema Amani"
               className="w-full h-full object-cover"
               width={600}
               height={800}
             />
           </div>
           <div className="absolute -bottom-6 -right-6 bg-navy rounded-xl p-5 shadow-2xl max-w-[200px]">
-            <p className="font-mono text-4xl text-gold font-medium">12+</p>
-            <p className="text-white/70 text-sm mt-1 leading-tight">Years transforming businesses</p>
+            <p className="font-mono text-4xl text-gold font-medium">10+</p>
+            <p className="text-white/70 text-sm mt-1 leading-tight">Years working with local businesses</p>
           </div>
         </div>
 
         <div>
           <p className="font-mono text-xs text-gold uppercase tracking-widest mb-3">Meet Your Coach</p>
           <h2 className="font-display text-5xl font-semibold text-navy mb-6 leading-tight">
-            Dr. Amani Mwangi
-            <span className="block text-gold text-3xl italic mt-2">Business Growth Strategist</span>
+            Dr Rehema Amani
+            <span className="block text-gold text-3xl italic mt-2">Business Growth Advisor</span>
           </h2>
           <p className="text-slate leading-relaxed mb-5">
-            With over a decade of building and scaling businesses across East Africa, Dr. Amani brings both the academic rigor and real-world experience that Tanzanian entrepreneurs need.
+            With over 10 years of experience working with small and medium businesses in Tanzania, 
+            Dr Rehema helps entrepreneurs move from daily hustle to more structured and profitable operations.
           </p>
           <p className="text-slate leading-relaxed mb-8">
-            Born and raised in Dar es Salaam, she understands the unique challenges of doing business in Tanzania — from access to capital, to navigating regulatory environments, to building teams that perform. Her coaching is rooted in practicality and results.
+            Based in Dar es Salaam, she understands the real challenges of running a business locally — 
+            from managing cash flow, finding reliable customers, to building systems that keep the business running smoothly. 
+            Her approach is practical, simple to apply, and focused on real results.
           </p>
 
           <ul className="space-y-3 mb-8">

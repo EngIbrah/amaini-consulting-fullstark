@@ -1,11 +1,11 @@
 "use client";
 
 const stats = [
-  { value: "200+", label: "Clients Coached" },
-  { value: "12+", label: "Years Experience" },
-  { value: "2.5B+", label: "TZS Revenue", suffix: "Generated" },
-  { value: "94%", label: "Success Rate" },
-  { value: "15+", label: "Industries Served" },
+  { value: "120+", label: "Business Owners Supported" },
+  { value: "10+", label: "Years Experience with Tanzanian SMEs" },
+  { value: "500M+", label: "TZS Revenue", suffix: "Client Growth" },
+  { value: "90%", label: "Clients Improved Performance" },
+  { value: "10+", label: "Industries Served Across Tanzania" },
 ];
 
 export function StatsStrip() {

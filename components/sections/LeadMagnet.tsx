@@ -16,33 +16,30 @@ export default function LeadMagnet() {
     setLoading(true);
 
     try {
-      // 1. Save to Supabase using your exact column names
       const { error } = await supabase
         .from("leads")
         .insert([
           { 
             full_name: form.full_name, 
             email: form.email, 
-            source: "blueprint" 
+            source: "business_blueprint_tz" 
           }
         ]);
 
       if (error) throw error;
 
-      // 2. Transition UI
       setStep("success");
       
-      // 3. Trigger Download
       const link = document.createElement("a");
-      link.href = "/downloads/business-growth-blueprint.pdf";
-      link.download = "Amani-Business-Growth-Blueprint.pdf";
+      link.href = "/downloads/tanzania-business-growth-blueprint.pdf";
+      link.download = "Tanzania-Business-Growth-Blueprint.pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
 
     } catch (err: any) {
       console.error("Submission error:", err.message);
-      alert("Submission failed. Please check your connection.");
+      alert("Unable to submit. Please check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -57,27 +54,27 @@ export default function LeadMagnet() {
           
           <div className="grid lg:grid-cols-2 items-stretch">
             
-            {/* Left Column: Education (Compact for Mobile) */}
+            {/* Left Column: Education */}
             <div className="p-8 md:p-16 border-b lg:border-b-0 lg:border-r border-white/5 bg-gradient-to-br from-white/[0.03] to-transparent">
               <div className="flex items-center gap-3 mb-6 md:mb-10">
                 <div className="w-10 h-10 rounded-sm bg-gold flex items-center justify-center">
                   <FileText size={18} className="text-navy" strokeWidth={2.5} />
                 </div>
                 <span className="font-mono text-[10px] md:text-xs text-white uppercase tracking-[0.3em] font-black">
-                  Executive Resource
+                  Free Business Resource (Tanzania)
                 </span>
               </div>
 
               <h2 className="font-display text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                The Business <br />
-                <span className="text-gold italic font-medium">Growth Blueprint</span>
+                Simple Guide to <br />
+                <span className="text-gold italic font-medium">Grow Your Business</span>
               </h2>
 
               <div className="space-y-4">
                 {[
-                  "Identify growth constraints",
-                  "High-margin profitability",
-                  "Systematized operations",
+                  "Identify what is stopping your business growth",
+                  "Improve sales and customer consistency",
+                  "Build simple systems to run your business daily",
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3">
                     <CheckCircle2 size={14} className="text-gold flex-shrink-0" />
@@ -87,21 +84,27 @@ export default function LeadMagnet() {
               </div>
             </div>
 
-            {/* Right Column: Form (Minimized Mobile View) */}
+            {/* Right Column: Form */}
             <div className="p-8 md:p-16 bg-black/20 flex flex-col justify-center">
               {step === "form" ? (
                 <div className="animate-fade-up">
                   <div className="mb-6 md:mb-8">
-                    <h3 className="text-white text-xl font-bold mb-1">Access Blueprint</h3>
-                    <p className="text-white/30 text-[9px] uppercase tracking-widest font-mono">Instant PDF Download</p>
+                    <h3 className="text-white text-xl font-bold mb-1">
+                      Download Free Guide
+                    </h3>
+                    <p className="text-white/30 text-[9px] uppercase tracking-widest font-mono">
+                      Instant Access PDF
+                    </p>
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-1.5">
-                      <label className="text-[9px] font-mono text-gold uppercase tracking-widest font-bold ml-1">Full Name</label>
+                      <label className="text-[9px] font-mono text-gold uppercase tracking-widest font-bold ml-1">
+                        Full Name
+                      </label>
                       <input
                         type="text"
-                        placeholder="e.g. Michael Joseph"
+                        placeholder="e.g. John Mwita"
                         value={form.full_name}
                         onChange={(e) => setForm({ ...form, full_name: e.target.value })}
                         required
@@ -110,10 +113,12 @@ export default function LeadMagnet() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[9px] font-mono text-gold uppercase tracking-widest font-bold ml-1">Work Email</label>
+                      <label className="text-[9px] font-mono text-gold uppercase tracking-widest font-bold ml-1">
+                        Email Address
+                      </label>
                       <input
                         type="email"
-                        placeholder="michael@company.co.tz"
+                        placeholder="john@example.co.tz"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         required
@@ -130,7 +135,9 @@ export default function LeadMagnet() {
                         <div className="w-5 h-5 border-2 border-navy/30 border-t-navy rounded-full animate-spin" />
                       ) : (
                         <>
-                          <span className="uppercase tracking-[0.2em] text-[10px]">Get Copy</span>
+                          <span className="uppercase tracking-[0.2em] text-[10px]">
+                            Download Guide
+                          </span>
                           <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                         </>
                       )}
@@ -138,7 +145,9 @@ export default function LeadMagnet() {
 
                     <div className="flex items-center justify-center gap-2 mt-6 opacity-30">
                       <ShieldCheck size={12} className="text-white" />
-                      <p className="text-[9px] text-white font-mono uppercase tracking-widest">Secure & Private</p>
+                      <p className="text-[9px] text-white font-mono uppercase tracking-widest">
+                        Your data is safe & private
+                      </p>
                     </div>
                   </form>
                 </div>
@@ -147,12 +156,15 @@ export default function LeadMagnet() {
                   <div className="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-gold/30">
                     <Download className="text-gold animate-bounce" size={24} />
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-2">Success</h3>
+                  <h3 className="text-2xl font-bold text-white mb-2">Download Ready</h3>
                   <p className="text-white/50 text-sm leading-relaxed mb-8">
-                    Sent to <span className="text-gold font-bold">{form.email}</span>.
+                    The guide has been downloaded and sent to <span className="text-gold font-bold">{form.email}</span>.
                   </p>
-                  <button onClick={() => setStep("form")} className="text-white/20 hover:text-gold text-[9px] font-mono uppercase tracking-widest underline underline-offset-4">
-                    Back
+                  <button 
+                    onClick={() => setStep("form")} 
+                    className="text-white/20 hover:text-gold text-[9px] font-mono uppercase tracking-widest underline underline-offset-4"
+                  >
+                    Go Back
                   </button>
                 </div>
               )}

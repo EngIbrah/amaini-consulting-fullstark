@@ -16,12 +16,14 @@ export default async function TestimonialsSection() {
   return (
     <section className="py-12 sm:py-24 bg-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        
+        {/* Header */}
         <div className="text-center mb-10 sm:mb-14">
           <p className="font-mono text-[10px] sm:text-xs text-gold uppercase tracking-widest mb-3">
-            Client Stories
+            Real Client Feedback
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-semibold text-navy mb-4 leading-tight">
-            Results That Speak<br /><span className="text-gold italic">For Themselves</span>
+            Real Businesses.<br /><span className="text-gold italic">Real Results.</span>
           </h2>
         </div>
 
@@ -29,22 +31,20 @@ export default async function TestimonialsSection() {
           {testimonials.slice(0, 3).map((t) => (
             <div 
               key={t.id} 
-              // Dark UI Card (bg-navy) with smaller padding on mobile
               className="bg-navy rounded-2xl p-5 sm:p-8 shadow-xl border border-white/5 flex flex-col hover:translate-y-[-4px] transition-all duration-300"
             >
               <Quote size={24} className="text-gold/20 mb-4" />
               
-              {/* Using t.quote to match your schema */}
               <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 italic flex-1">
-                "{t.quote}"
+                "{t.quote || "This service helped me improve how I manage and grow my business."}"
               </p>
               
               <div className="flex items-center justify-between pt-5 border-t border-white/10">
                 <div className="min-w-0">
                   <p className="font-semibold text-white text-xs sm:text-sm truncate">
-                    {t.client_name}
+                    {t.client_name || "Business Client"}
                   </p>
-                  {/* Using t.business to match your schema */}
+                  
                   {t.business && (
                     <p className="text-gold/60 font-mono text-[9px] sm:text-[10px] mt-0.5 truncate uppercase tracking-wider">
                       {t.business}
@@ -61,6 +61,7 @@ export default async function TestimonialsSection() {
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
